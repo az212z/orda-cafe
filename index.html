@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORDA · أوردا — كوفي كَلتشر في تبوك</title>
+<meta name="description" content="ORDA Coffee Culture في تبوك — قهوة مختصة بروحٍ مستوحاة من كهف أوردا. قهوة اليوم، فلات وايت، V60، وبراوني. ORDA isn't just coffee, it's an experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+:root{
+  --concrete:#9b988f; --char:#262a2e; --char2:#2f343a; --steel:#3b424a;
+  --navy:#1a2740; --blue:#43688c; --blue-l:#84a6c6; --blue-d:#2f4d6e;
+  --cream:#ece8df; --paper:#f4f1ea; --sand:#dcd5c7; --wood:#a07d52;
+  --ink:#23262a; --ink-soft:#61656a;
+  --r:14px; --shadow:0 22px 56px -28px rgba(20,28,38,.55);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden;line-height:1.85}
+h1,h2,h3,.disp{font-family:'Tajawal',sans-serif;font-weight:800}
+.en{font-family:'Jost',sans-serif;direction:ltr;unicode-bidi:isolate;letter-spacing:1px}
+.osw{font-family:'Oswald',sans-serif;direction:ltr;unicode-bidi:isolate;text-transform:uppercase}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+section{position:relative}
+
+nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;
+  padding:15px 22px;background:rgba(26,30,34,0);transition:.35s}
+nav.scrolled{background:rgba(38,42,46,.96);backdrop-filter:blur(12px);box-shadow:0 8px 30px -20px rgba(0,0,0,.5)}
+nav .brand{font-family:'Jost';font-weight:400;font-size:1.6rem;letter-spacing:6px;color:#fff;line-height:1}
+nav .brand i{color:var(--blue-l);margin-left:6px}
+nav ul{display:flex;gap:30px;list-style:none}
+nav ul a{font-family:'Oswald';text-transform:uppercase;font-size:.9rem;letter-spacing:1.5px;color:#d8d6cf;font-weight:400;position:relative;transition:.25s}
+nav ul a:hover{color:var(--blue-l)}
+nav ul a::after{content:"";position:absolute;bottom:-6px;right:0;width:0;height:2px;background:var(--blue-l);transition:.3s}
+nav ul a:hover::after{width:100%}
+.burger{display:none;font-size:1.7rem;color:#fff;background:none;border:none;cursor:pointer}
+
+.mnav{position:fixed;inset:0;z-index:80;background:linear-gradient(165deg,var(--char),var(--steel));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
+  opacity:0;visibility:hidden;transform:scale(1.04);transition:.4s}
+.mnav.open{opacity:1;visibility:visible;transform:scale(1)}
+.mnav a{color:var(--cream);font-family:'Oswald';text-transform:uppercase;letter-spacing:2px;font-size:1.6rem}
+.mnav a:active{color:var(--blue-l)}
+.mnav .mclose{position:absolute;top:22px;left:22px;font-size:2rem;color:var(--cream);background:none;border:none}
+.mnav .deco{font-family:'Jost';color:var(--blue-l);letter-spacing:8px;font-size:1.2rem}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:flex-end;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url(img/hero.jpg) center/cover;transform:scale(1.06)}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(18,22,28,.94) 0%,rgba(22,28,38,.6) 45%,rgba(20,26,34,.5) 100%)}
+.hero .wrap{position:relative;z-index:2;color:var(--cream);padding-bottom:64px;padding-top:120px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:'Oswald';text-transform:uppercase;letter-spacing:3px;
+  font-size:.78rem;color:var(--blue-l);border:1px solid rgba(132,166,198,.5);padding:7px 16px;border-radius:40px;margin-bottom:22px}
+.hero h1{font-family:'Jost';font-weight:300;font-size:clamp(4.5rem,18vw,11rem);line-height:.9;letter-spacing:12px;color:#fff;text-shadow:0 10px 50px rgba(0,0,0,.5)}
+.hero .tagline{font-family:'Oswald';text-transform:uppercase;font-size:clamp(.9rem,2.6vw,1.3rem);letter-spacing:6px;color:var(--blue-l);margin-top:4px}
+.hero .lead{max-width:540px;margin:20px 0 0;font-size:1.1rem;color:#e5ddcd;font-weight:300}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:46px;font-family:'Tajawal';font-weight:700;font-size:1rem;cursor:pointer;transition:.28s;border:1.5px solid transparent}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-d);transform:translateY(-3px)}
+.btn-ghost{border-color:rgba(236,232,223,.45);color:var(--cream)}
+.btn-ghost:hover{background:rgba(236,232,223,.12);transform:translateY(-3px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:24px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(236,232,223,.2)}
+.hero-meta .it{display:flex;align-items:center;gap:9px;font-size:.95rem;color:#e3dbcb;font-weight:500}
+.hero-meta .it i{color:var(--blue-l);font-size:1.3rem}
+
+/* marquee */
+.marquee{background:var(--char);color:var(--cream);padding:13px 0;overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-block;animation:scroll 26s linear infinite;font-family:'Oswald';text-transform:uppercase;letter-spacing:2px;font-size:1rem}
+.marquee .track span{margin:0 22px}
+.marquee .track i{font-size:.55rem;vertical-align:middle;color:var(--blue-l);margin:0 6px}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+.sec{padding:96px 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 56px}
+.sec-head .kick{font-family:'Oswald';text-transform:uppercase;letter-spacing:4px;color:var(--blue);font-size:.82rem}
+.sec-head h2{font-family:'Oswald';text-transform:uppercase;font-weight:600;letter-spacing:1px;font-size:clamp(2.2rem,5.2vw,3.4rem);color:var(--char);margin:8px 0 14px;line-height:1.1}
+.sec-head p{color:var(--ink-soft);font-size:1.05rem}
+.divider{width:54px;height:3px;background:var(--blue);margin:14px auto}
+
+/* cave story */
+.cave{background:var(--char);color:var(--cream)}
+.cave-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+.cave-txt .kick{font-family:'Oswald';text-transform:uppercase;letter-spacing:4px;color:var(--blue-l);font-size:.82rem}
+.cave-txt h2{font-family:'Oswald';text-transform:uppercase;font-weight:600;font-size:clamp(2.1rem,4.8vw,3.2rem);color:#fff;line-height:1.12;margin:8px 0 6px}
+.cave-txt .quote{font-family:'Jost';font-style:italic;color:var(--blue-l);font-size:1.12rem;line-height:1.7;margin:18px 0;padding-right:18px;border-right:3px solid var(--blue)}
+.cave-txt p{color:#cdc9be;margin-top:14px;font-size:1.05rem}
+.cave-txt .sig{margin-top:22px;font-family:'Jost';letter-spacing:4px;color:#fff;display:flex;align-items:center;gap:10px}
+.cave-txt .sig i{color:var(--blue-l);font-size:1.4rem}
+.cave-imgs{position:relative;height:520px}
+.cave-imgs img{position:absolute;border-radius:var(--r);box-shadow:var(--shadow);object-fit:cover}
+.cave-imgs .a{width:62%;height:78%;top:0;right:0;z-index:2}
+.cave-imgs .b{width:50%;height:54%;bottom:0;left:0;z-index:3;border:6px solid var(--char)}
+
+/* features */
+.feat-sec{background:var(--paper)}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.feat{background:#fff;border:1px solid rgba(38,42,46,.1);border-radius:var(--r);padding:30px 22px;text-align:center;transition:.32s}
+.feat:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:rgba(67,104,140,.4)}
+.feat i{font-size:2.1rem;color:var(--blue);background:var(--sand);width:68px;height:68px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px}
+.feat h3{font-size:1.18rem;color:var(--char);margin-bottom:6px}
+.feat p{color:var(--ink-soft);font-size:.94rem}
+
+/* signature */
+.sig-sec{background:var(--steel);color:var(--cream)}
+.sig-sec .sec-head h2{color:#fff}
+.sig-sec .sec-head .kick{color:var(--blue-l)}
+.sig-sec .sec-head p{color:#cdc9be}
+.sig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.sig-card{background:rgba(255,255,255,.05);border:1px solid rgba(236,232,223,.12);border-radius:var(--r);overflow:hidden;transition:.35s}
+.sig-card:hover{transform:translateY(-7px);box-shadow:0 26px 50px -22px rgba(0,0,0,.55)}
+.sig-card .ph{height:250px;overflow:hidden}
+.sig-card .ph img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.sig-card:hover .ph img{transform:scale(1.07)}
+.sig-card .bd{padding:22px 24px}
+.sig-card .bd h3{font-family:'Oswald';text-transform:uppercase;letter-spacing:1px;font-weight:500;font-size:1.4rem;color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sig-card .bd .tag{font-family:'Oswald';color:var(--blue-l);font-size:.68rem;letter-spacing:1px;white-space:nowrap;border:1px solid rgba(132,166,198,.5);padding:3px 10px;border-radius:30px}
+.sig-card .bd .en{display:block;font-size:.8rem;letter-spacing:2px;color:var(--blue-l);margin-top:2px;font-family:'Jost'}
+.sig-card .bd p{color:#cdc9be;font-size:.95rem;margin-top:10px}
+.menu-cta{text-align:center;margin-top:42px}
+.menu-cta p{color:#cdc9be;margin-bottom:16px}
+
+/* gallery */
+.gal-sec{background:var(--cream)}
+.gal{columns:3;column-gap:16px}
+.gal img{width:100%;border-radius:14px;margin-bottom:16px;cursor:pointer;transition:.35s;box-shadow:0 12px 30px -20px rgba(20,28,38,.5)}
+.gal img:hover{transform:scale(1.02);filter:brightness(1.05)}
+.lb{position:fixed;inset:0;z-index:120;background:rgba(15,20,26,.96);display:none;align-items:center;justify-content:center;padding:30px}
+.lb.open{display:flex}
+.lb img{max-width:92%;max-height:88vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb .x{position:absolute;top:24px;left:28px;color:var(--cream);font-size:2.2rem;background:none;border:none;cursor:pointer}
+
+/* reviews */
+.rev-sec{background:var(--paper)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rev{background:#fff;border-radius:var(--r);padding:32px 28px;border:1px solid rgba(38,42,46,.1);position:relative}
+.rev .q{font-family:'Oswald';font-size:3.2rem;color:var(--blue);line-height:.5;height:28px}
+.rev .stars{color:var(--blue);font-size:1rem;margin:8px 0 14px;letter-spacing:2px}
+.rev p{color:var(--ink-soft);font-size:1.02rem}
+.rev p.ltr{direction:ltr;text-align:left}
+.rev .who{margin-top:18px;font-family:'Tajawal';font-weight:700;color:var(--char);display:flex;align-items:center;gap:9px}
+.rev .who i{color:var(--blue)}
+
+/* visit */
+.visit{background:var(--navy);color:var(--cream)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.visit .kick{font-family:'Oswald';text-transform:uppercase;letter-spacing:4px;color:var(--blue-l);font-size:.82rem}
+.visit h2{font-family:'Oswald';text-transform:uppercase;font-weight:600;font-size:clamp(2.1rem,4.8vw,3.2rem);color:#fff;line-height:1.12;margin-top:6px}
+.vrow{display:flex;gap:16px;align-items:flex-start;margin-top:22px}
+.vrow i{font-size:1.5rem;color:var(--blue-l);margin-top:3px}
+.vrow b{font-family:'Tajawal';font-weight:700;font-size:1.1rem;color:#fff;display:block}
+.vrow span{color:#cdd4de;font-size:.98rem}
+.visit-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.map-card{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);border:6px solid rgba(236,232,223,.08);height:430px}
+.map-card iframe{width:100%;height:100%;border:0}
+
+footer{background:var(--char);color:#aea99e;padding:58px 0 30px;text-align:center}
+footer .fbrand{font-family:'Jost';font-weight:300;font-size:2.6rem;letter-spacing:10px;color:#fff}
+footer .fmoto{font-family:'Oswald';text-transform:uppercase;font-size:.78rem;letter-spacing:4px;color:var(--blue-l);margin-top:8px}
+footer .fsoc{display:flex;gap:14px;justify-content:center;margin:24px 0}
+footer .fsoc a{width:46px;height:46px;border-radius:50%;border:1px solid rgba(236,232,223,.2);display:grid;place-items:center;font-size:1.3rem;color:var(--cream);transition:.3s}
+footer .fsoc a:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-3px)}
+footer .fcopy{font-size:.84rem;color:#7e7a70;margin-top:18px;border-top:1px solid rgba(236,232,223,.1);padding-top:22px}
+
+.rv{opacity:0;transform:translateY(32px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){.feats{grid-template-columns:1fr 1fr}}
+@media(max-width:920px){
+  .cave-grid,.visit-grid{grid-template-columns:1fr;gap:40px}
+  .sig-grid,.rev-grid{grid-template-columns:1fr 1fr}
+  .gal{columns:2}
+}
+@media(max-width:680px){
+  nav ul{display:none}.burger{display:block}
+  .sec{padding:68px 0}
+  .feats,.sig-grid,.rev-grid{grid-template-columns:1fr}
+  .gal{columns:1}
+  .hero .wrap{padding-top:128px;padding-bottom:46px}
+  .cave-imgs{height:430px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="brand en">ORDA</div>
+  <ul>
+    <li><a href="#cave">القصة</a></li>
+    <li><a href="#signature">المختارات</a></li>
+    <li><a href="#gallery">المعرض</a></li>
+    <li><a href="#reviews">آراء</a></li>
+    <li><a href="#visit">الزيارة</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="القائمة"><i class="ph ph-list"></i></button>
+</nav>
+
+<div class="mnav" id="mnav">
+  <button class="mclose" id="mclose" aria-label="إغلاق"><i class="ph ph-x"></i></button>
+  <span class="deco en">ORDA</span>
+  <a href="#cave">القصة</a>
+  <a href="#signature">المختارات</a>
+  <a href="#gallery">المعرض</a>
+  <a href="#reviews">آراء</a>
+  <a href="#visit">الزيارة</a>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <span class="eyebrow">Coffee Culture · حي مروج الأمير، تبوك</span>
+    <h1 class="en">ORDA</h1>
+    <p class="tagline">Coffee Culture</p>
+    <p class="lead">قهوةٌ مختصة بروحٍ مستوحاة من أعماق كهف أوردا — جريئة، صافية، لا تُنسى. ليست مجرّد قهوة، بل تجربة في مساحةٍ من الخرسانة والصلب والضوء الهادئ.</p>
+    <div class="hero-cta">
+      <a class="btn btn-blue" href="#signature"><i class="ph ph-coffee"></i> اكتشف المختارات</a>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/place/ORDA/@28.4235824,36.5690868,17z" target="_blank" rel="noopener"><i class="ph ph-map-pin"></i> الاتجاهات</a>
+    </div>
+    <div class="hero-meta">
+      <div class="it"><i class="ph-fill ph-star"></i> 4.3 · 699 تقييم</div>
+      <div class="it"><i class="ph ph-clock"></i> حتى 2 فجرًا</div>
+      <div class="it"><i class="ph ph-drop-half"></i> V60 وقهوة اليوم</div>
+      <div class="it"><i class="ph ph-books"></i> ركن كتب وجلسات عائلية</div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee">
+  <div class="track">
+    <span>Coffee of the day</span><i class="ph-fill ph-diamond"></i>
+    <span>Flat white</span><i class="ph-fill ph-diamond"></i>
+    <span>V60</span><i class="ph-fill ph-diamond"></i>
+    <span>Matcha</span><i class="ph-fill ph-diamond"></i>
+    <span>Brownie</span><i class="ph-fill ph-diamond"></i>
+    <span>Orda isn't just coffee, it's an experience</span><i class="ph-fill ph-diamond"></i>
+    <span>Coffee of the day</span><i class="ph-fill ph-diamond"></i>
+    <span>Flat white</span><i class="ph-fill ph-diamond"></i>
+    <span>V60</span><i class="ph-fill ph-diamond"></i>
+    <span>Matcha</span><i class="ph-fill ph-diamond"></i>
+    <span>Brownie</span><i class="ph-fill ph-diamond"></i>
+    <span>Orda isn't just coffee, it's an experience</span><i class="ph-fill ph-diamond"></i>
+  </div>
+</div>
+
+<!-- CAVE STORY -->
+<section class="sec cave" id="cave">
+  <div class="wrap cave-grid">
+    <div class="cave-txt rv">
+      <span class="kick">THE STORY</span>
+      <h2>من أعماق<br>كهف أوردا</h2>
+      <p class="quote">“Born from the depths of ORDA cave, our coffee is bold, clear, and unforgettable — ORDA isn't just coffee, it's an experience.”</p>
+      <p>كهف أوردا (Orda) هو أحد أكبر الكهوف المغمورة تحت الماء في العالم، يقع في روسيا، ويتكوّن أصلًا من صخورٍ جبسية، ويمتدّ تحت الماء قرابة 15,000 متر كمتاهةٍ من الممرّات الصافية.</p>
+      <p>من هذا الإلهام وُلدت ORDA — قهوةٌ صافية وجريئة، في مساحةٍ من الخرسانة الخام والصلب، تجمع بين ثقافة القهوة المختصة وهدوء الكهف.</p>
+      <div class="sig en"><i class="ph-fill ph-mountains"></i> ORDA · COFFEE CULTURE</div>
+    </div>
+    <div class="cave-imgs rv">
+      <img class="a" src="img/plaque.jpg" alt="عبارة ORDA على الصلب">
+      <img class="b" src="img/cavemural.jpg" alt="جدارية كهف أوردا">
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec feat-sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">THE EXPERIENCE</span>
+      <h2>تجربة أوردا</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="feats">
+      <div class="feat rv"><i class="ph ph-drop-half"></i><h3>قهوة مختصة</h3><p>قهوة اليوم وV60 وفلات وايت — تحضيرٌ يحترم النكهة على بار من الصلب.</p></div>
+      <div class="feat rv"><i class="ph ph-cube"></i><h3>تصميم خرساني</h3><p>خرسانةٌ خام، صلبٌ مصقول، ولمساتٌ زرقاء — أجواءٌ تشبه الكهف.</p></div>
+      <div class="feat rv"><i class="ph ph-books"></i><h3>ركن كتب</h3><p>رفوفٌ من الكتب وجلساتٌ هادئة — مساحةٌ للقراءة والتأمل.</p></div>
+      <div class="feat rv"><i class="ph ph-users-three"></i><h3>قسم عائلي</h3><p>جلساتٌ مريحة داخلية وخارجية تناسب العائلات والأصدقاء.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE -->
+<section class="sec sig-sec" id="signature">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">SIGNATURE</span>
+      <h2>مختارات أوردا</h2>
+      <p>أكثر ما يطلبه زوّارنا — قهوةٌ صافية وحلى يكمّل التجربة.</p>
+    </div>
+    <div class="sig-grid">
+      <div class="sig-card rv">
+        <div class="ph"><img src="img/coffeeday.jpg" alt="قهوة اليوم"></div>
+        <div class="bd"><h3>قهوة اليوم <span class="tag">الأكثر طلبًا</span></h3><span class="en">COFFEE OF THE DAY</span><p>اختيارُ اليوم من حبوبنا المختصة — صافٍ ومتوازن، توقيع أوردا.</p></div>
+      </div>
+      <div class="sig-card rv">
+        <div class="ph"><img src="img/flatwhite.jpg" alt="فلات وايت"></div>
+        <div class="bd"><h3>فلات وايت <span class="tag">مفضّل</span></h3><span class="en">FLAT WHITE</span><p>إسبريسو متوازن مع حليبٍ مخملي ولاتيه آرت أنيق في كوب أوردا.</p></div>
+      </div>
+      <div class="sig-card rv">
+        <div class="ph"><img src="img/brownie.jpg" alt="براوني"></div>
+        <div class="bd"><h3>براوني <span class="tag">حلى</span></h3><span class="en">BROWNIE</span><p>مكعّباتٌ غنية بالشوكولاتة — رفيقٌ مثالي لقهوتك الباردة.</p></div>
+      </div>
+    </div>
+    <div class="menu-cta rv">
+      <p>تتجدّد قائمة القهوة والحلويات باستمرار — يسعدنا استقبالكم للاطلاع على المتوفّر.</p>
+      <a class="btn btn-blue" href="https://www.google.com/maps/place/ORDA/@28.4235824,36.5690868,17z" target="_blank" rel="noopener"><i class="ph ph-map-pin"></i> زورونا في تبوك</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec gal-sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">GALLERY</span>
+      <h2>لمحات من أوردا</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="gal rv">
+      <img src="img/interior1.jpg" alt="صالة أوردا">
+      <img src="img/bar.jpg" alt="بار القهوة">
+      <img src="img/books.jpg" alt="ركن الكتب">
+      <img src="img/pourover.jpg" alt="ركن V60">
+      <img src="img/entrance.jpg" alt="مدخل أوردا">
+      <img src="img/cupstray.jpg" alt="أكواب أوردا">
+      <img src="img/interior2.jpg" alt="التصميم الداخلي">
+      <img src="img/espresso.jpg" alt="إسبريسو">
+      <img src="img/building.jpg" alt="مبنى أوردا">
+      <img src="img/dessert.jpg" alt="حلى أوردا">
+      <img src="img/view.jpg" alt="إطلالة">
+      <img src="img/storefront-day.jpg" alt="واجهة أوردا نهارًا">
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec rev-sec" id="reviews">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">GUESTS SAY</span>
+      <h2>كلمات زوّارنا</h2>
+      <p>مقتطفات حقيقية من تقييمات أوردا على خرائط جوجل.</p>
+    </div>
+    <div class="rev-grid">
+      <div class="rev rv">
+        <div class="q">”</div>
+        <div class="stars">★★★★★</div>
+        <p>حبّيت المكان، جوّه لطيف وجلساته حلوة وفيه قسم للعائلات، والحلويات عندهم لذيذة 🩵</p>
+        <div class="who"><i class="ph-fill ph-user-circle"></i> Lara Asiri · Local Guide</div>
+      </div>
+      <div class="rev rv">
+        <div class="q">”</div>
+        <div class="stars">★★★★★</div>
+        <p class="ltr">Delivered excellent customer service by preparing high-quality beverages according to brand standards, in a clean and welcoming environment.</p>
+        <div class="who"><i class="ph-fill ph-user-circle"></i> Abdullah Imran</div>
+      </div>
+      <div class="rev rv">
+        <div class="q">”</div>
+        <div class="stars">★★★★★</div>
+        <p>مكانٌ رايق وتصميمٌ مميّز — قهوة اليوم من أكثر ما يُنصح به هنا.</p>
+        <div class="who"><i class="ph-fill ph-user-circle"></i> زائر</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="sec visit" id="visit">
+  <div class="wrap visit-grid">
+    <div class="rv">
+      <span class="kick">VISIT US</span>
+      <h2>تفضّل بزيارتنا</h2>
+      <div class="vrow"><i class="ph ph-map-pin"></i><div><b>الموقع</b><span>حي مروج الأمير، تبوك 47315</span></div></div>
+      <div class="vrow"><i class="ph ph-clock"></i><div><b>ساعات العمل</b><span>يوميًا حتى 2:00 فجرًا</span></div></div>
+      <div class="vrow"><i class="ph ph-fork-knife"></i><div><b>الخدمات</b><span>تناوُل داخلي · سفري · توصيل دون تلامس</span></div></div>
+      <div class="vrow"><i class="ph ph-navigation-arrow"></i><div><b>الرمز البريدي للموقع</b><span dir="ltr">CHF9+CJ Tabuk</span></div></div>
+      <div class="visit-cta">
+        <a class="btn btn-blue" href="https://www.google.com/maps/place/ORDA/@28.4235824,36.5690868,17z" target="_blank" rel="noopener"><i class="ph ph-map-pin-line"></i> افتح الخريطة</a>
+      </div>
+    </div>
+    <div class="map-card rv">
+      <iframe src="https://www.google.com/maps?q=28.4235824,36.5690868&z=16&output=embed" loading="lazy" title="موقع ORDA"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand en">ORDA</div>
+    <div class="fmoto">Coffee Culture · Tabuk</div>
+    <div class="fsoc">
+      <a href="https://www.google.com/maps/place/ORDA/@28.4235824,36.5690868,17z" target="_blank" rel="noopener" aria-label="الخريطة"><i class="ph ph-map-pin"></i></a>
+    </div>
+    <div class="fcopy">© 2026 ORDA · Coffee Culture — تبوك</div>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><button class="x" id="lbx"><i class="ph ph-x"></i></button><img id="lbimg" src="" alt=""></div>
+
+<script>
+const mnav=document.getElementById('mnav');
+document.getElementById('burger').onclick=()=>{mnav.classList.add('open');document.body.style.overflow='hidden'};
+const closeM=()=>{mnav.classList.remove('open');document.body.style.overflow=''};
+document.getElementById('mclose').onclick=closeM;
+document.querySelectorAll('#mnav a:not([href^="#"])').forEach(a=>a.addEventListener('click',closeM));
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=document.querySelector(a.getAttribute('href')); if(!t)return; e.preventDefault();
+  const wasOpen=mnav.classList.contains('open'); closeM();
+  const go=()=>scrollTo({top:t.getBoundingClientRect().top+scrollY-64,behavior:'smooth'});
+  wasOpen?setTimeout(go,80):go();
+}));
+
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
+document.querySelectorAll('.gal img').forEach(im=>im.addEventListener('click',()=>{lbimg.src=im.src;lb.classList.add('open')}));
+const closeLb=()=>lb.classList.remove('open');
+document.getElementById('lbx').onclick=closeLb;
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+
+/* Robust reveal — threshold:0 so tall elements always trigger on mobile, plus safety net */
+const els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver((ent)=>ent.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:0,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el=>io.observe(el));
+  const safety=()=>document.querySelectorAll('.rv:not(.in)').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight+200)e.classList.add('in')});
+  addEventListener('scroll',safety,{passive:true});
+  addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(e=>e.classList.add('in')),1800));
+}else{els.forEach(el=>el.classList.add('in'));}
+
+addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',scrollY>40)});
+</script>
+</body>
+</html>
